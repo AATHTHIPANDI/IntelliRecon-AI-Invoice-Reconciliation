@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  intellirecon:
+    build: .
+    container_name: intellirecon_app
+    ports:
+      - "8501:8501"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - GROQ_MODEL_NAME=llama-3.3-70b-versatile
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./uploads:/app/uploads
+      - ./logs:/app/logs
+      - ./reference_data:/app/reference_data
+    restart: unless-stopped

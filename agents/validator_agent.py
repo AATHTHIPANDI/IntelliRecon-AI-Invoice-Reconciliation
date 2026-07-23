@@ -8,7 +8,7 @@ from models.validator_schema import (
     FieldMismatch,
     Severity
 )
-from database.database import find_purchase_order, find_candidate_purchase_orders
+from database.database import find_purchase_order, find_candidate_purchase_orders, find_purchase_order_by_order_id
 from utils.matcher import (
     compare_seller,
     compare_buyer,
@@ -99,6 +99,25 @@ def validate_invoice(invoice: InvoiceSchema) -> ValidationResult:
                         reference_value=None,
                         severity=Severity.HIGH,
                         reason=f"Specified Purchase Order '{invoice.po_number}' was not found in the database."
+                    )
+                ]
+            )
+    elif invoice.order_id and str(invoice.order_id).strip():
+        # Workflow 1.5: Direct Search by Order ID
+        matched_po = find_purchase_order_by_order_id(invoice.order_id)
+        if not matched_po:
+            return ValidationResult(
+                status=ValidationStatus.PO_NOT_FOUND,
+                confidence=0.0,
+                summary=ValidationSummary(total_checks=1, passed=0, failed=1),
+                matched_fields=[],
+                mismatches=[
+                    FieldMismatch(
+                        field="order_id",
+                        invoice_value=invoice.order_id,
+                        reference_value=None,
+                        severity=Severity.HIGH,
+                        reason=f"Specified Order ID '{invoice.order_id}' was not found in the database."
                     )
                 ]
             )

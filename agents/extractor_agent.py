@@ -52,11 +52,15 @@ def extract_invoice(raw_text: str):
     - Extract only if explicitly present.
     - If not present, return null.
 
-    6. Total Amount
+    6. Order ID
+    - Extract only if explicitly present.
+    - If not present, return null.
+
+    7. Total Amount
     - Extract the FINAL invoice total.
     - Ignore subtotal, tax, shipping, discount, line-item totals.
 
-    7. Currency
+    8. Currency
     Determine the currency using the following rules:
 
     $  -> USD
@@ -71,7 +75,7 @@ def extract_invoice(raw_text: str):
     If the currency cannot be determined,
     return null.
 
-    8. GST / Tax
+    9. GST / Tax
     Extract GST/VAT/Tax amount if present.
     Otherwise return null.
 
@@ -96,6 +100,7 @@ def extract_invoice(raw_text: str):
 
     {{
         "invoice_number": "",
+        "order_id": null,
         "seller_name": "",
         "buyer_name": "",
         "invoice_date": "",

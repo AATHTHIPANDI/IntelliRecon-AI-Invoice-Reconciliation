@@ -25,7 +25,19 @@ def initialize_database():
 
         order_date TEXT,
 
-        buyer_name TEXT
+        buyer_name TEXT,
+
+        order_id TEXT UNIQUE,
+
+        invoice_number TEXT,
+
+        ship_to TEXT,
+
+        item_name TEXT,
+
+        expected_decision TEXT,
+
+        scenario_type TEXT
 
     )
     """)

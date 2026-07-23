@@ -8,6 +8,7 @@ class InvoiceSchema(BaseModel):
     Provides backward compatibility for vendor_name mapping to seller_name.
     """
     invoice_number: Optional[str] = None
+    order_id: Optional[str] = None
     seller_name: Optional[str] = None
     buyer_name: Optional[str] = None
     invoice_date: Optional[str] = None
